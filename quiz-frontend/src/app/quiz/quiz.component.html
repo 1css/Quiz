@@ -1,0 +1,25 @@
+<div class="quiz-container" *ngIf="questions.length > 0 && !isQuizFinished">
+  <div class="timer">Time Left: {{ timeLeft }}s</div>
+  <div class="progress">
+    Question {{ currentQuestionIndex + 1 }} of {{ questions.length }}
+  </div>
+
+  <div class="question-card">
+    <h3>{{ questions[currentQuestionIndex].questionText }}</h3>
+    <div class="options">
+      <button *ngFor="let option of questions[currentQuestionIndex].options" (click)="answerQuestion(option)">
+        {{ option }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="results-container" *ngIf="isQuizFinished">
+  <h2>Quiz Finished!</h2>
+  <p>Your Score: {{ score }} / {{ questions.length }}</p>
+  <button (click)="resetQuiz()">Play Again</button>
+</div>
+
+<div class="loading-container" *ngIf="questions.length === 0">
+  <p>Loading questions...</p>
+</div>
